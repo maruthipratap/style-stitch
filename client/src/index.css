@@ -1,14 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 @import "tailwindcss";
 
 @theme {
-  --font-heading: "Outfit", sans-serif;
-  --font-body: "Inter", sans-serif;
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
 
-  --color-brand-primary: var(--brand-primary, #00B8A9);
-  --color-brand-accent: var(--brand-accent, #FF6B5E);
-  --color-brand-bg-light: var(--brand-bg-light, #F8F4F0);
+  --color-brand-primary: var(--brand-primary, #006a61);
+  --color-brand-accent: var(--brand-accent, #ae3029);
+  --color-brand-bg-light: var(--brand-bg-light, #fff8f6);
   --color-brand-bg-dark: var(--brand-bg-dark, #1A1A1A);
   --color-brand-surface-light: var(--brand-surface-light, #FFFFFF);
   --color-brand-surface-dark: var(--brand-surface-dark, #2A2A2A);
@@ -54,19 +54,19 @@
 
 /* ─── CSS Variables (White-Label Ready) ───────────────────────── */
 :root {
-  --brand-primary: #00B8A9;
-  --brand-accent: #FF6B5E;
-  --brand-bg-light: #F8F4F0;
+  --brand-primary: #006a61;
+  --brand-accent: #ae3029;
+  --brand-bg-light: #fff8f6;
   --brand-bg-dark: #1A1A1A;
   --brand-surface-light: #FFFFFF;
   --brand-surface-dark: #2A2A2A;
-  --brand-text-primary: #1A1A1A;
-  --brand-text-secondary: #6B7280;
+  --brand-text-primary: #221a17;
+  --brand-text-secondary: #6c7a77;
 }
 
 .dark {
-  --brand-text-primary: #F8F4F0;
-  --brand-text-secondary: #9CA3AF;
+  --brand-text-primary: #fff8f6;
+  --brand-text-secondary: #bbcac6;
 }
 
 /* ─── Base Styles ─────────────────────────────────────────────── */
@@ -97,7 +97,7 @@
   /* Glassmorphism Card */
   .glass-card {
     @apply backdrop-blur-lg border border-white/20 shadow-xl;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 248, 246, 0.7);
   }
 
   .dark .glass-card {
@@ -110,22 +110,22 @@
     @apply px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300
            hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0
            disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none;
-    background: linear-gradient(135deg, var(--brand-primary), #008D82);
+    background: linear-gradient(135deg, var(--brand-primary), #00423c);
   }
 
   .btn-primary:hover {
-    box-shadow: 0 8px 30px rgba(0, 184, 169, 0.4);
+    box-shadow: 0 8px 30px rgba(0, 106, 97, 0.4);
   }
 
   /* Accent Button */
   .btn-accent {
     @apply px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300
            hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
-    background: linear-gradient(135deg, var(--brand-accent), #E55A4E);
+    background: linear-gradient(135deg, var(--brand-accent), #8c1715);
   }
 
   .btn-accent:hover {
-    box-shadow: 0 8px 30px rgba(255, 107, 94, 0.4);
+    box-shadow: 0 8px 30px rgba(174, 48, 41, 0.4);
   }
 
   /* Outline Button */
@@ -145,11 +145,11 @@
   .input-field {
     @apply w-full px-4 py-3 rounded-xl border transition-all duration-200
            focus:outline-none focus:ring-2 focus:border-transparent;
-    border-color: #E5E7EB;
+    border-color: #bbcac6;
   }
 
   .input-field:focus {
-    box-shadow: 0 0 0 3px rgba(0, 184, 169, 0.15);
+    box-shadow: 0 0 0 3px rgba(0, 106, 97, 0.15);
     border-color: var(--brand-primary);
   }
 
@@ -175,7 +175,7 @@
   /* Shimmer Loading */
   .shimmer {
     @apply animate-shimmer;
-    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background: linear-gradient(90deg, #f0dfda 25%, #e7d7d1 50%, #f0dfda 75%);
     background-size: 200% 100%;
   }
 
@@ -190,12 +190,12 @@
   }
 
   .badge-primary {
-    background: rgba(0, 184, 169, 0.15);
+    background: rgba(0, 106, 97, 0.15);
     color: var(--brand-primary);
   }
 
   .badge-accent {
-    background: rgba(255, 107, 94, 0.15);
+    background: rgba(174, 48, 41, 0.15);
     color: var(--brand-accent);
   }
 }
@@ -209,9 +209,9 @@
 
   .bg-mesh {
     background-image:
-      radial-gradient(at 40% 20%, rgba(0, 184, 169, 0.15) 0px, transparent 50%),
-      radial-gradient(at 80% 0%, rgba(255, 107, 94, 0.1) 0px, transparent 50%),
-      radial-gradient(at 0% 50%, rgba(0, 184, 169, 0.1) 0px, transparent 50%);
+      radial-gradient(at 40% 20%, rgba(0, 106, 97, 0.15) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, rgba(174, 48, 41, 0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, rgba(0, 106, 97, 0.1) 0px, transparent 50%);
   }
 
   .scrollbar-hide::-webkit-scrollbar {
@@ -234,10 +234,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 184, 169, 0.3);
+  background: rgba(0, 106, 97, 0.3);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 184, 169, 0.5);
+  background: rgba(0, 106, 97, 0.5);
 }

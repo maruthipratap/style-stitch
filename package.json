@@ -1,0 +1,20 @@
+{
+  "name": "style-stitch",
+  "version": "1.0.0",
+  "description": "StyleStitch — AI Virtual Try-On Fashion Platform",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
+    "build": "cd client && npm run build",
+    "start": "cd server && npm start"
+  },
+  "keywords": ["fashion", "virtual-tryon", "ai", "mern"],
+  "author": "maruthipratap",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

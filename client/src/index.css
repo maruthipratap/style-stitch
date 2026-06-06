@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Outfit", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --color-brand-primary: var(--brand-primary, #00B8A9);
+  --color-brand-accent: var(--brand-accent, #FF6B5E);
+  --color-brand-bg-light: var(--brand-bg-light, #F8F4F0);
+  --color-brand-bg-dark: var(--brand-bg-dark, #1A1A1A);
+  --color-brand-surface-light: var(--brand-surface-light, #FFFFFF);
+  --color-brand-surface-dark: var(--brand-surface-dark, #2A2A2A);
+
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-slide-up: slideUp 0.5s ease-out;
+  --animate-slide-down: slideDown 0.3s ease-out;
+  --animate-scale-in: scaleIn 0.3s ease-out;
+  --animate-spin-slow: spin 3s linear infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes slideUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideDown {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scaleIn {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes glow {
+    0% { box-shadow: 0 0 20px rgba(0, 184, 169, 0.3); }
+    100% { box-shadow: 0 0 40px rgba(0, 184, 169, 0.6); }
+  }
+}
+
+/* ─── CSS Variables (White-Label Ready) ───────────────────────── */
+:root {
+  --brand-primary: #00B8A9;
+  --brand-accent: #FF6B5E;
+  --brand-bg-light: #F8F4F0;
+  --brand-bg-dark: #1A1A1A;
+  --brand-surface-light: #FFFFFF;
+  --brand-surface-dark: #2A2A2A;
+  --brand-text-primary: #1A1A1A;
+  --brand-text-secondary: #6B7280;
+}
+
+.dark {
+  --brand-text-primary: #F8F4F0;
+  --brand-text-secondary: #9CA3AF;
+}
+
+/* ─── Base Styles ─────────────────────────────────────────────── */
+@layer base {
+  body {
+    @apply font-body antialiased;
+    background-color: var(--brand-bg-light);
+    color: var(--brand-text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .dark body {
+    background-color: var(--brand-bg-dark);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold;
+  }
+
+  ::selection {
+    background-color: var(--brand-primary);
+    color: white;
+  }
+}
+
+/* ─── Component Classes ───────────────────────────────────────── */
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply backdrop-blur-lg border border-white/20 shadow-xl;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .dark .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Primary Button */
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300
+           hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none;
+    background: linear-gradient(135deg, var(--brand-primary), #008D82);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 8px 30px rgba(0, 184, 169, 0.4);
+  }
+
+  /* Accent Button */
+  .btn-accent {
+    @apply px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300
+           hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+    background: linear-gradient(135deg, var(--brand-accent), #E55A4E);
+  }
+
+  .btn-accent:hover {
+    box-shadow: 0 8px 30px rgba(255, 107, 94, 0.4);
+  }
+
+  /* Outline Button */
+  .btn-outline {
+    @apply px-6 py-3 rounded-xl font-semibold transition-all duration-300
+           border-2 hover:-translate-y-0.5 active:translate-y-0;
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--brand-primary);
+    color: white;
+  }
+
+  /* Input Field */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border transition-all duration-200
+           focus:outline-none focus:ring-2 focus:border-transparent;
+    border-color: #E5E7EB;
+  }
+
+  .input-field:focus {
+    box-shadow: 0 0 0 3px rgba(0, 184, 169, 0.15);
+    border-color: var(--brand-primary);
+  }
+
+  .dark .input-field {
+    @apply bg-gray-800 border-gray-700 text-white;
+  }
+
+  /* Product Card */
+  .product-card {
+    @apply rounded-2xl overflow-hidden transition-all duration-350 cursor-pointer;
+    background: var(--brand-surface-light);
+  }
+
+  .dark .product-card {
+    background: var(--brand-surface-dark);
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Shimmer Loading */
+  .shimmer {
+    @apply animate-shimmer;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+  }
+
+  .dark .shimmer {
+    background: linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%);
+    background-size: 200% 100%;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    background: rgba(0, 184, 169, 0.15);
+    color: var(--brand-primary);
+  }
+
+  .badge-accent {
+    background: rgba(255, 107, 94, 0.15);
+    color: var(--brand-accent);
+  }
+}
+
+/* ─── Utility Classes ─────────────────────────────────────────── */
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+  }
+
+  .bg-mesh {
+    background-image:
+      radial-gradient(at 40% 20%, rgba(0, 184, 169, 0.15) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, rgba(255, 107, 94, 0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, rgba(0, 184, 169, 0.1) 0px, transparent 50%);
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ─── Custom Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 184, 169, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 184, 169, 0.5);
+}

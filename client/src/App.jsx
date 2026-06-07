@@ -26,6 +26,11 @@ import AdminDashboard from './pages/AdminDashboard';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import SharedTryOn from './pages/SharedTryOn';
+import OrderConfirmed from './pages/OrderConfirmed';
+import TrackStitch from './pages/TrackStitch';
+import Unboxing from './pages/Unboxing';
+import MobileAR from './pages/MobileAR';
+import MerchantConsole from './pages/MerchantConsole';
 
 function App() {
   const { checkAuth } = useAuthStore();
@@ -83,6 +88,46 @@ function App() {
               element={
                 <ProtectedRoute>
                   <Profile />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/order-confirmed" 
+              element={
+                <ProtectedRoute>
+                  <OrderConfirmed />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/track" 
+              element={
+                <ProtectedRoute>
+                  <TrackStitch />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/unboxing" 
+              element={
+                <ProtectedRoute>
+                  <Unboxing />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/ar-mirror" 
+              element={
+                <ProtectedRoute>
+                  <MobileAR />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/merchant" 
+              element={
+                <ProtectedRoute>
+                  <MerchantConsole />
                 </ProtectedRoute>
               } 
             />

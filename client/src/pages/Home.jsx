@@ -1,9 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { HiSparkles, HiOutlineSparkles, HiArrowRight, HiOutlinePhotograph, HiChevronRight, HiLightningBolt } from 'react-icons/hi';
 import api from '../utils/api';
-import ProductCard from '../components/ProductCard';
-import LoadingSpinner from '../components/LoadingSpinner';
 import Modal from '../components/Modal';
 import PersonalityQuiz from '../components/PersonalityQuiz';
 import useAuthStore from '../context/AuthContext';
@@ -14,6 +11,7 @@ const Home = () => {
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [quizOpen, setQuizOpen] = useState(false);
+  const glassCardsRef = useRef([]);
 
   useEffect(() => {
     const fetchFeatured = async () => {
@@ -27,6 +25,26 @@ const Home = () => {
       }
     };
     fetchFeatured();
+  }, []);
+
+  // IntersectionObserver for glass card fade-in (matching Stitch micro-interactions)
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('opacity-100', 'translate-y-0');
+            entry.target.classList.remove('opacity-0', 'translate-y-6');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    const cards = document.querySelectorAll('.animate-on-scroll');
+    cards.forEach((card) => observer.observe(card));
+
+    return () => cards.forEach((card) => observer.unobserve(card));
   }, []);
 
   const handleQuizComplete = async (quizAnswers) => {
@@ -44,277 +62,277 @@ const Home = () => {
   };
 
   return (
-    <div className="space-y-20 pb-20">
-      {/* Hero Section from Stitch */}
-      <section className="relative min-h-[750px] md:min-h-[850px] flex items-center px-4 sm:px-8 md:px-20 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src="https://lh3.googleusercontent.com/aida/AP1WRLu1lSHCM8ij453o-juB5sWtbUkQ4PUVR__WBptZVPoUqjPIAarg8cA8S42qmU2qsk0UvivRZz5wgU4j0mX7EqWr79jkvWovZeffSDh9nVu2orHKw8Ohy7vgVilff2PpbQf7fM2YKYp_RtrJnTwwCgwI1Rsdj1atl6i28xweQER7ANFiKVSLPt_0H2MVc0Ptd8mD3kLvBQBkYiSoVC-x5a0HRh3UX-m57L5XR4EN6TP9qK2SReMhav9jZOs"
-            alt="Editorial high-fashion models"
-            className="w-full h-full object-cover transition-transform duration-1000 scale-102"
-          />
-          {/* Surface Overlay Gradient matching Stitch Design System */}
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-bg-light via-brand-bg-light/50 to-transparent dark:from-brand-bg-dark dark:via-brand-bg-dark/60" />
+    <div className="pb-20">
+      {/* ─── Hero Section (Stitch Exact) ─────────────────────────── */}
+      <section className="relative min-h-[700px] md:min-h-[920px] flex items-center overflow-hidden px-5 md:px-20 py-12">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center w-full">
+          {/* Left: Copy */}
+          <div className="z-10 space-y-6">
+            <span className="text-label-md tracking-widest uppercase" style={{ color: 'var(--brand-primary)' }}>
+              The Future of Fitting
+            </span>
+            <h1 className="text-display-lg text-4xl sm:text-5xl md:text-[64px] leading-[1.1] tracking-tight" style={{ color: 'var(--stitch-on-surface)' }}>
+              Stitch the Perfect Look{' '}
+              <span className="italic font-normal">on You</span>
+            </h1>
+            <p className="text-body-lg max-w-lg" style={{ color: 'var(--stitch-on-surface-variant)' }}>
+              Experience high-fashion with AI precision. Our virtual dressing room lets you try on any garment
+              with realistic textures, lighting, and fit—tailored to your unique silhouette.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 pt-4">
+              <Link
+                to="/tryon"
+                className="iridescent-gradient text-white px-8 py-4 rounded-full text-label-md hover:shadow-lg transition-all hover:-translate-y-1 text-center font-semibold"
+              >
+                Create My Avatar
+              </Link>
+              <button
+                onClick={() => setQuizOpen(true)}
+                className="border border-gray-300 hover:border-brand-primary px-8 py-4 rounded-full text-label-md transition-all text-center font-semibold"
+                style={{ color: 'var(--stitch-on-surface)' }}
+              >
+                Take Style Quiz
+              </button>
+            </div>
+          </div>
+
+          {/* Right: Hero Image with Overlay */}
+          <div className="relative group">
+            <div
+              className="absolute -inset-4 rounded-[40px] blur-3xl transition-colors duration-1000"
+              style={{ background: 'rgba(0, 184, 169, 0.1)' }}
+            />
+            <div className="relative rounded-[32px] overflow-hidden shadow-2xl aspect-[4/5] md:aspect-auto">
+              <img
+                alt="Diverse models in high-fashion"
+                className="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida/AP1WRLtxR07Ze9_N7xUAx_CYAmU79Fo6v13Xx6oh3qdlJXzpHS0Pr_EMbDqJGkoAx-DtLfu8yUUJA-zZfBzS179ChIIVG25IlgkTTNlW7ypzrQPJGhNcHGyqgIkY3DU_buzCdKa2UqVsrUPbt0N_NOlAuow0sUtUAakzxz9_8RL8N0xdBvNK2sJm5MeV7V9rrs0xEI0tVRTjrb5G_RQoK6_JAKur6bCG4S33xV5Ta0A1d-Bq9Xrf9FFl0I5Rrho"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+              {/* Glassmorphic overlay card */}
+              <div className="absolute bottom-6 left-6 right-6 glass-card p-6 rounded-2xl flex items-center justify-between">
+                <div>
+                  <p className="text-label-sm" style={{ color: 'var(--stitch-on-surface-variant)' }}>Active Model</p>
+                  <p className="text-headline-md" style={{ color: 'var(--brand-primary)' }}>Fit Precision: 99.2%</p>
+                </div>
+                <div className="w-12 h-12 rounded-full iridescent-gradient flex items-center justify-center">
+                  <span className="material-symbols-outlined text-white filled">magic_button</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div className="relative z-10 max-w-2xl space-y-6 pt-16">
-          <span className="text-xs font-bold uppercase tracking-[0.25em] text-brand-primary">
-            Future of Fitting
-          </span>
-          <h1 className="font-heading text-4xl sm:text-5xl md:text-[64px] font-bold leading-[1.15] text-gray-950 dark:text-white tracking-tight">
-            Stitch the <br /> Perfect Look on You
-          </h1>
-          <p className="text-base sm:text-lg text-brand-text-secondary max-w-md leading-relaxed">
-            Experience virtual couture powered by AI. Transform your wardrobe by trying on premium styles instantly from your own home.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 pt-4">
+      {/* ─── Looks Made For You (Personalized Grid) ──────────────── */}
+      <section className="py-12" style={{ background: 'rgba(255, 241, 236, 0.5)' }}>
+        <div className="max-w-[1440px] mx-auto px-5 md:px-20">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+            <div className="space-y-2">
+              <h2 className="text-headline-lg font-heading" style={{ color: 'var(--stitch-on-surface)' }}>
+                Looks Made for You
+              </h2>
+              <p className="text-body-md" style={{ color: 'var(--stitch-on-surface-variant)' }}>
+                Curated based on your body profile and color palette preferences.
+              </p>
+            </div>
             <Link
-              to="/tryon"
-              className="px-8 py-4 iridescent-gradient text-white rounded-full font-semibold flex items-center justify-center gap-3 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all shadow-md"
+              to="/shop"
+              className="text-label-md flex items-center gap-2 group"
+              style={{ color: 'var(--brand-primary)' }}
             >
-              <HiOutlinePhotograph className="w-5 h-5" />
-              Upload Selfie
+              Explore Wardrobe{' '}
+              <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform text-[18px]">
+                arrow_forward
+              </span>
             </Link>
-            <button
-              onClick={() => setQuizOpen(true)}
-              className="px-8 py-4 bg-white dark:bg-brand-surface-dark border border-gray-150 dark:border-gray-800 text-gray-950 dark:text-white rounded-full font-semibold flex items-center justify-center gap-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all shadow-sm"
-            >
-              <HiOutlineSparkles className="w-5 h-5 text-brand-primary" />
-              Create Avatar from Quiz
-            </button>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {/* Card 1 */}
+            <div className="group cursor-pointer animate-on-scroll opacity-0 translate-y-6 transition-all duration-700">
+              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-4" style={{ background: 'var(--stitch-surface-container)' }}>
+                <img
+                  alt="Celestial Silk Slip"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  src="https://lh3.googleusercontent.com/aida/AP1WRLvFFoy91OziCn9P6NPM2SLxh2pYQ_5rhcwjW72aQc9_GsrX5cA1wJ6mK5_JBln4Z2pNvyLeLb_C60JoZA1pwViTpCPP9RqfrBZS3rr0w6s0J4yLN98fygU0axDHLduDdwaB0yG-4QLfrA-qsazWTaa7910uGe2-pyyXGfVKV0sbBAwIPvjZclzERlT2VjcbW4YXB5Pj0lfKjr_L-kfrUQFo2ZOMWSq5hEgq8da4bxzgHSd_TDEtkoPjrD8"
+                />
+                <div className="absolute top-4 right-4 bg-white/80 backdrop-blur-md p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="material-symbols-outlined" style={{ color: 'var(--brand-primary)', fontSize: '20px' }}>favorite</span>
+                </div>
+              </div>
+              <h3 className="text-label-md" style={{ color: 'var(--stitch-on-surface)' }}>Celestial Silk Slip</h3>
+              <p className="text-label-sm" style={{ color: 'var(--stitch-on-surface-variant)' }}>$280.00</p>
+            </div>
+
+            {/* Card 2 (offset + stitching border) */}
+            <div className="group cursor-pointer translate-y-8 animate-on-scroll opacity-0 transition-all duration-700" style={{ transitionDelay: '0.1s' }}>
+              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-4 stitching-border" style={{ background: 'var(--stitch-surface-container)' }}>
+                <img
+                  alt="Sunset Structured Blazer"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  src="https://lh3.googleusercontent.com/aida/AP1WRLtcJy_MNgN0bp1RaXV1rGPSRwT_Qnml1RWQ0NqUgsRahNznHza7X0-3gv6txcCXONaH4Yy4h9ElzIJ6Ks5svhwXdex2r11nzz_3LFfInxeMC6zhLaOcKR1iBh3zSqKOyS-G41Uof5WnnKrgMIABwGlvAVxV5DH1SVARvtua_GOD-fd0DvPqGBJXfTjoPjbCNpUvn7xGogxd6kGL8CEwf5RiqNGk481jYSzavfp6rxXy8m1ldJ_QWW70mQ"
+                />
+                <div className="absolute bottom-0 w-full glass-card py-2 text-center">
+                  <span className="text-[10px] tracking-widest uppercase font-bold" style={{ color: 'var(--brand-primary)' }}>
+                    AI Perfect Match
+                  </span>
+                </div>
+              </div>
+              <h3 className="text-label-md" style={{ color: 'var(--stitch-on-surface)' }}>Sunset Structured Blazer</h3>
+              <p className="text-label-sm" style={{ color: 'var(--stitch-on-surface-variant)' }}>$450.00</p>
+            </div>
+
+            {/* Card 3 */}
+            <div className="group cursor-pointer animate-on-scroll opacity-0 translate-y-6 transition-all duration-700" style={{ transitionDelay: '0.2s' }}>
+              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-4" style={{ background: 'var(--stitch-surface-container)' }}>
+                <img
+                  alt="Ocean Mist Linen Set"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  src="https://lh3.googleusercontent.com/aida/AP1WRLtgONG1UBaLJNOzjWOFNa5umumt8DtVnpHvZ6p4dZPREAz1saSoGlWilqJnYWgDHaor5-InRLsgGXzoHaopJPDAlTz02RNQLZfMkPqVZw3MLO2gNak3iqlSyyqcXghuETNujcuWD5eZge47Xfdr1OV4370JZ0dgtFJJUl_9jV2c2Wgu7dknos0MED_anu8UEP0edyHO5p-i6kmHnAQuraaxWD13hQhg0RXMi5tgLIdaOJKwT_wKMo7QOso"
+                />
+              </div>
+              <h3 className="text-label-md" style={{ color: 'var(--stitch-on-surface)' }}>Ocean Mist Linen Set</h3>
+              <p className="text-label-sm" style={{ color: 'var(--stitch-on-surface-variant)' }}>$195.00</p>
+            </div>
+
+            {/* Card 4 (offset) */}
+            <div className="group cursor-pointer translate-y-8 animate-on-scroll opacity-0 transition-all duration-700" style={{ transitionDelay: '0.3s' }}>
+              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-4" style={{ background: 'var(--stitch-surface-container)' }}>
+                <img
+                  alt="Onyx Modular Trench"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  src="https://lh3.googleusercontent.com/aida/AP1WRLucQ3OqTZ_MhfvWRwUUidcR9O-8dqUtWsVZCmBmaBQj6kee8MpVjJj6DgOomURlHPOqCtVanAS8wNqo8643V2rOXs9ZF7-bbBmKeUSIVsY5g-2gLkNqRxQjthh3Gz-iyEgBe9iuuVgWhl2bofQszJr1qRi3pEc2NfpSiTC_tnc_pjg0lwQgttfgqluGn_lT5stxjAKw0OSAV7qF7cKX2qyeeJeJTT6n5jrE-kPYzCObm-vUpXY834M0ag"
+                />
+              </div>
+              <h3 className="text-label-md" style={{ color: 'var(--stitch-on-surface)' }}>Onyx Modular Trench</h3>
+              <p className="text-label-sm" style={{ color: 'var(--stitch-on-surface-variant)' }}>$520.00</p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Onboarding Quiz Teaser Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="bg-gradient-to-tr from-brand-primary/5 to-brand-accent/5 dark:from-brand-primary/10 dark:to-transparent border border-brand-primary/10 rounded-[32px] p-8 md:p-12 shadow-sm text-center max-w-4xl mx-auto space-y-6 relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-1.5 bg-gray-100 dark:bg-gray-800 overflow-hidden">
-            <div className="h-full bg-brand-primary w-2/5 animate-pulse rounded-full" />
-          </div>
-
-          <span className="text-xs font-bold text-brand-primary uppercase tracking-widest">
-            Interactive Stylist
-          </span>
-          <h2 className="text-3xl font-bold font-heading text-gray-950 dark:text-white">
-            Discover Your Vibe
-          </h2>
-          <p className="text-sm text-brand-text-secondary max-w-md mx-auto">
-            Let our AI Stylist understand your unique preferences in 5 simple questions to personalize your recommendations.
-          </p>
-          <button
-            onClick={() => setQuizOpen(true)}
-            className="px-8 py-3.5 iridescent-gradient text-white rounded-full font-bold shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all inline-flex items-center gap-2"
-          >
-            Start Style Quiz
-            <HiArrowRight className="w-4.5 h-4.5" />
-          </button>
-        </div>
-      </section>
-
-      {/* Personalized Section: Looks Made For You */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex justify-between items-end">
-          <div>
-            <h2 className="text-3xl font-bold font-heading text-gray-950 dark:text-white">
-              Looks Made For You
+      {/* ─── The Science of Fit (Glassmorphism Cards) ────────────── */}
+      <section className="py-12 relative">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-20">
+          <div className="text-center mb-12 space-y-4">
+            <h2 className="text-headline-lg font-heading" style={{ color: 'var(--stitch-on-surface)' }}>
+              The Science of Fit
             </h2>
-            <p className="text-xs text-brand-text-secondary mt-0.5">
-              Based on your recent browsing and body profile.
+            <p className="text-body-lg max-w-2xl mx-auto" style={{ color: 'var(--stitch-on-surface-variant)' }}>
+              Three steps to a digital twin that understands your style as well as you do.
             </p>
           </div>
-          <Link
-            to="/shop"
-            className="text-xs font-bold text-brand-primary flex items-center gap-1 hover:underline"
-          >
-            Explore Wardrobe
-            <HiChevronRight className="w-4.5 h-4.5" />
-          </Link>
-        </div>
 
-        {/* Outfit Recommendations Horizontal scroll list */}
-        <div className="flex gap-6 overflow-x-auto pb-6 custom-scrollbar snap-x scroll-smooth">
-          {/* Card 1 */}
-          <div className="snap-start flex-shrink-0 w-[280px] md:w-[320px] group border border-gray-100 dark:border-gray-800 rounded-[24px] overflow-hidden bg-white dark:bg-brand-surface-dark p-3 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
-            <div className="relative aspect-[3/4] rounded-[20px] overflow-hidden mb-3">
-              <img
-                src="https://lh3.googleusercontent.com/aida/AP1WRLtbUcMDKYTYtm-ex4ctlfGYUr0fgJuB3UWtCDFyHnDdZK1yhiXOmIV_OvuUftF3A4MUJqqhmXN-ZJ3zicmaIEAiF80gCWRtB1DMolxCBQ-p2ymhg9sqlo9kv93IBISb94ZoqdHW0i7hYrf40YL_A-_VLTCzwBtizKyshJyYkToiYqKun0kQkc9D18M7ueRhGmZV_9ENKjN5zmB47txa8YuwR4l9L2-ICMA_kn0azzNi2N1NypPjwZ6M4Q"
-                alt="Jade Plisse Look"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-103"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-3 bg-black/40 backdrop-blur-xs m-2 rounded-xl flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <div>
-                  <p className="text-xs font-bold text-white">Jade Plissé Look</p>
-                  <p className="text-[9px] text-gray-300">98% Fit Match</p>
-                </div>
-                <Link
-                  to="/tryon"
-                  className="w-7 h-7 rounded-full bg-brand-primary text-white flex items-center justify-center hover:scale-105 transition-transform"
-                >
-                  <HiOutlineSparkles className="w-4 h-4 text-white" />
-                </Link>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Step 1 */}
+            <div className="animate-on-scroll opacity-0 translate-y-6 transition-all duration-700 glass-card p-8 rounded-3xl border flex flex-col gap-6 hover:-translate-y-2 cursor-default"
+              style={{ borderColor: 'var(--stitch-outline-variant)', borderWidth: '1px' }}>
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ background: 'rgba(0, 184, 169, 0.2)' }}>
+                <span className="material-symbols-outlined text-3xl" style={{ color: 'var(--brand-primary)' }}>accessibility_new</span>
+              </div>
+              <div className="space-y-2">
+                <h3 className="text-headline-md" style={{ color: 'var(--stitch-on-surface)' }}>1. Scan & Map</h3>
+                <p className="text-body-md" style={{ color: 'var(--stitch-on-surface-variant)' }}>
+                  Our AI analyzes your body proportions from a single photo to create a precise 3D avatar with 98.5% accuracy.
+                </p>
               </div>
             </div>
-            <h4 className="font-bold text-sm text-gray-950 dark:text-white truncate">Jade Plissé Look</h4>
-            <p className="text-xs font-bold text-brand-primary mt-0.5">₹15,499</p>
-          </div>
 
-          {/* Card 2 */}
-          <div className="snap-start flex-shrink-0 w-[280px] md:w-[320px] group border-2 border-brand-primary rounded-[24px] overflow-hidden bg-white dark:bg-brand-surface-dark p-3 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
-            <div className="relative aspect-[3/4] rounded-[20px] overflow-hidden mb-3">
-              <img
-                src="https://lh3.googleusercontent.com/aida/AP1WRLv9fxAzS8JIVXBPEquVutiYwgmtu0INmmAgcVeQt77L7HDx_WFMT0mVWFUxutpDY8gM9GutRH6FPQ-d1SUiBY3CuUbFbV4hwOfT4F-xO9gNeOa_T3EtBA-3ZZ540N-vWpJcS4KSU6ZJhtZVmQR4Y9STNns45mh28mjp9IUqJEwqNxS8dnDZ9Tv9Tu6sE2NQ1IcQ3zp56_03He4TwzgE6jaChJVlz4bm8UljGXGsKMGuX1vLwnFtQSBSgg"
-                alt="Oatmeal Structure"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-103"
-              />
-              <span className="absolute top-3 left-3 bg-brand-primary text-white text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full shadow-md">
-                AI Selected
-              </span>
-              <div className="absolute inset-x-0 bottom-0 p-3 bg-black/40 backdrop-blur-xs m-2 rounded-xl flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <div>
-                  <p className="text-xs font-bold text-white">Loomed Minimalism</p>
-                  <p className="text-[9px] text-gray-300">Precision Fit</p>
-                </div>
-                <Link
-                  to="/tryon"
-                  className="w-7 h-7 rounded-full bg-brand-primary text-white flex items-center justify-center"
-                >
-                  <HiOutlineSparkles className="w-4 h-4 text-white" />
-                </Link>
+            {/* Step 2 */}
+            <div className="animate-on-scroll opacity-0 translate-y-6 transition-all duration-700 glass-card p-8 rounded-3xl border flex flex-col gap-6 hover:-translate-y-2 cursor-default"
+              style={{ borderColor: 'var(--stitch-outline-variant)', borderWidth: '1px', transitionDelay: '0.15s' }}>
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ background: 'rgba(252, 105, 92, 0.2)' }}>
+                <span className="material-symbols-outlined text-3xl" style={{ color: 'var(--brand-accent)' }}>checkroom</span>
+              </div>
+              <div className="space-y-2">
+                <h3 className="text-headline-md" style={{ color: 'var(--stitch-on-surface)' }}>2. Virtual Stitch</h3>
+                <p className="text-body-md" style={{ color: 'var(--stitch-on-surface-variant)' }}>
+                  Garments are dynamically draped over your avatar, simulating real fabric physics and lighting conditions.
+                </p>
               </div>
             </div>
-            <h4 className="font-bold text-sm text-gray-950 dark:text-white truncate">Oatmeal Structure</h4>
-            <p className="text-xs font-bold text-brand-primary mt-0.5">₹34,500</p>
-          </div>
 
-          {/* Card 3 */}
-          <div className="snap-start flex-shrink-0 w-[280px] md:w-[320px] group border border-gray-100 dark:border-gray-800 rounded-[24px] overflow-hidden bg-white dark:bg-brand-surface-dark p-3 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
-            <div className="relative aspect-[3/4] rounded-[20px] overflow-hidden mb-3">
-              <img
-                src="https://lh3.googleusercontent.com/aida/AP1WRLsISLJGbtkCOKlX54iyvb9d9IBrNMWq4Uvw3VQEpgUkAMnDg1Kau0pvE4ommAVHspuF0dDhw5tzFdcDSmZbzY5rh1Ep1uY96MIKwFTrEBmU21YR9UG7Z_6ULsfgmo0yIjjq8L4XggaWEpcVW5hEuo1Si2RV1BD04qPrq_C-x99jaC2O893gL2kS6Yt_BRhnHdbFjRRhH4gYpu8vbddW0UGXEbvT321PTvkU8DDqq2AwqhvpqsM2nfxz1A"
-                alt="Botanical Wrap"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-103"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-3 bg-black/40 backdrop-blur-xs m-2 rounded-xl flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <div>
-                  <p className="text-xs font-bold text-white">Abstract Wrap Dress</p>
-                  <p className="text-[9px] text-gray-300">Event Vibe</p>
-                </div>
-                <Link
-                  to="/tryon"
-                  className="w-7 h-7 rounded-full bg-brand-primary text-white flex items-center justify-center"
-                >
-                  <HiOutlineSparkles className="w-4 h-4 text-white" />
-                </Link>
+            {/* Step 3 */}
+            <div className="animate-on-scroll opacity-0 translate-y-6 transition-all duration-700 glass-card p-8 rounded-3xl border flex flex-col gap-6 hover:-translate-y-2 cursor-default"
+              style={{ borderColor: 'var(--stitch-outline-variant)', borderWidth: '1px', transitionDelay: '0.3s' }}>
+              <div className="w-14 h-14 rounded-2xl iridescent-gradient flex items-center justify-center">
+                <span className="material-symbols-outlined text-3xl text-white">magic_button</span>
               </div>
-            </div>
-            <h4 className="font-bold text-sm text-gray-950 dark:text-white truncate">Botanical Wrap</h4>
-            <p className="text-xs font-bold text-brand-primary mt-0.5">₹17,999</p>
-          </div>
-
-          {/* Card 4 */}
-          <div className="snap-start flex-shrink-0 w-[280px] md:w-[320px] group border border-gray-100 dark:border-gray-800 rounded-[24px] overflow-hidden bg-white dark:bg-brand-surface-dark p-3 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
-            <div className="relative aspect-[3/4] rounded-[20px] overflow-hidden mb-3">
-              <img
-                src="https://lh3.googleusercontent.com/aida/AP1WRLuxOEdNe78TcbVpqgDGtv_DU0N5t3vKQESRQtEizm9A3qAf6ltJyDYjTposgFmEXKepygpq2zAGHFBb3eSFILe4bQVUAk03FFYKlhz632MrNEsXPBLHka83swoTxrtUNaFqaByfXmw5lb3gHIR8xBo46SbU0rWMhxNqrnALgQc0wXCinb3UBrPVRH0mUGduVdBKDrfA2IrAW0EcD8mWk2nJVCUh2eoDUgmMv4M1kiC9Z98Z0BrIIvtvRg"
-                alt="Modular Loungewear"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-103"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-3 bg-black/40 backdrop-blur-xs m-2 rounded-xl flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <div>
-                  <p className="text-xs font-bold text-white">Lounge Couture</p>
-                  <p className="text-[9px] text-gray-300">Daily Fit</p>
-                </div>
-                <Link
-                  to="/tryon"
-                  className="w-7 h-7 rounded-full bg-brand-primary text-white flex items-center justify-center"
-                >
-                  <HiOutlineSparkles className="w-4 h-4 text-white" />
-                </Link>
+              <div className="space-y-2">
+                <h3 className="text-headline-md" style={{ color: 'var(--stitch-on-surface)' }}>3. Confidence Fit</h3>
+                <p className="text-body-md" style={{ color: 'var(--stitch-on-surface-variant)' }}>
+                  See exactly how sizes and fabrics will feel before you buy. No more guessing, just perfect style.
+                </p>
               </div>
-            </div>
-            <h4 className="font-bold text-sm text-gray-950 dark:text-white truncate">Modular Loungewear</h4>
-            <p className="text-xs font-bold text-brand-primary mt-0.5">₹12,500</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Trending Section: Bento Grid Layout */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 py-10">
-        <div>
-          <h2 className="text-3xl font-bold font-heading text-gray-950 dark:text-white">
-            Trending &amp; Popular This Week
-          </h2>
-          <p className="text-xs text-brand-text-secondary mt-0.5">
-            Curated bestsellers across the globe.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-2 gap-4 h-[500px] md:h-[650px]">
-          {/* Big Bento Left */}
-          <div className="col-span-2 row-span-1 md:row-span-2 relative rounded-[32px] overflow-hidden group">
-            <img
-              src="https://lh3.googleusercontent.com/aida/AP1WRLsx4bO1tn_f52PErcUYyMOCU7iNClxzx8IYJm8PzAjV2Zys8Ywp_F4sEEx7y11UIGxFYQFQDIEOy_ym2Zx0oWmmtEpg5yH16D7pgPlLJVhCF8lc7PaD8VT_Uhx9OLWSqotXzxvmvxrbBfe2GebqpH1AF16kPiFl7ZQ22RduOgM96v1P_NhH4yhMuuckY7raT8eI7jOlHolJ3l7d2S03RkStgRcRPh8j-ROdXBJScnesjKNCEm5XsXLY3ls"
-              alt="Blazer tailoring campaign"
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-103"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex flex-col justify-end p-6 md:p-8 text-white space-y-2">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-brand-primary">
-                The Power Edit
-              </span>
-              <h3 className="font-heading text-xl md:text-3xl font-bold">Summer Suiting</h3>
-              <Link
-                to="/shop?category=women&subcategory=formal"
-                className="w-max px-6 py-2 bg-white text-black hover:bg-brand-primary hover:text-white rounded-full text-xs font-bold transition-all"
-              >
-                Shop Now
-              </Link>
-            </div>
-          </div>
-
-          {/* Top Right Bento 1 */}
-          <div className="col-span-1 row-span-1 relative rounded-[32px] overflow-hidden group bg-brand-surface-light dark:bg-brand-surface-dark border border-gray-100 dark:border-gray-800">
-            <img
-              src="https://lh3.googleusercontent.com/aida/AP1WRLtjXy7lB1_DarODvsKwR7aoD6F_x6K7ZFcGcMQj8V4iDyvC_ZksKP6m_4t9UXsNDY8FkeJ7qfg13cqqZQKkbDj0KLZk48sHQ26eRbnF7MZRJtvRF0RwVDNr-S7ljDWU_KQrqv5uFA9heL9-cSRW1IQ9MhSOTzqlpyjuDH3TUMMjf79lb5ztfnYj8BM7LmR0vp2y1AtjIiQB6jJ9fmy3J6tkBqukYKav0Dg0OzOV2YI6Z53Fx-A7rLelgw"
-              alt="Artisanal Knits"
-              className="w-full h-full object-cover transition-transform duration-750 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors duration-300" />
-            <div className="absolute bottom-4 left-4 text-white">
-              <p className="font-bold text-xs md:text-sm">Artisanal Knits</p>
-            </div>
-          </div>
-
-          {/* Top Right Bento 2 */}
-          <div className="col-span-1 row-span-1 relative rounded-[32px] overflow-hidden group bg-brand-surface-light dark:bg-brand-surface-dark border border-gray-100 dark:border-gray-800">
-            <img
-              src="https://lh3.googleusercontent.com/aida/AP1WRLumIrnlhNsDvA-O50ghzGJcf-c9PGo4Kphr35j79nXpmtjV8kF-jw_LQHBbZmDvNE3rt_wULKDZruR3YnHz2P9qhpIKCoowqgHLB9sORo3pABxXce0VYbtJbjrgERnjlVAQaU01z4Vh6IpbPfE-D_APhmUoRJ8PC-7s_U8G6cSmPjOE7R_KM3fWPKoPV2nGo2c8nHAclddvXgqtnFEp9dcTdKIl59bFdMrN5ooaoakjYgypbFz_Wcb9HlI"
-              alt="Statement Accessories"
-              className="w-full h-full object-cover transition-transform duration-750 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors duration-300" />
-            <div className="absolute bottom-4 left-4 text-white">
-              <p className="font-bold text-xs md:text-sm">Statement Accessories</p>
-            </div>
-          </div>
-
-          {/* Bottom Right Bento 3 */}
-          <div className="col-span-2 row-span-1 relative rounded-[32px] overflow-hidden group bg-brand-surface-light dark:bg-brand-surface-dark border border-gray-100 dark:border-gray-800">
-            <img
-              src="https://lh3.googleusercontent.com/aida/AP1WRLv-j2qypemBYFObnLvuJl5ZtOlRiECxg4iICxxt1GWYeF8XTQcg1_sArlZRCYX3XNNcpnG-Ol5kCaUKS7klZKQpLejumlKCL-Hu9rIK9HhKWaxOa0gaS_-WS5aqZfdy0e8gZSCzKuqWjeB45mk2ayoVRsmR2E6a2eKkWPVFSz08zcIUW_1VhkgWmJfO-C0bQpgIZHuRjhrD0_0VY5SkEMQBUYauMeco15q_cGfgH8gC-hTFel-nSSdtFQ"
-              alt="Activewear details"
-              className="w-full h-full object-cover transition-transform duration-750 group-hover:scale-103"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6" />
-            <div className="absolute bottom-6 left-6 text-white">
-              <h3 className="font-bold text-sm md:text-base">The Dynamic Capsule</h3>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Dynamic Style Quiz Modal */}
+      {/* ─── Trending Now (Dark Bento Grid) ──────────────────────── */}
+      <section className="py-12 overflow-hidden" style={{ background: 'var(--stitch-on-surface)', color: 'white' }}>
+        <div className="max-w-[1440px] mx-auto px-5 md:px-20">
+          <div className="flex items-center justify-between mb-12">
+            <h2 className="text-headline-lg font-heading text-white">Trending Now</h2>
+            <Link
+              to="/shop"
+              className="text-label-md border-b pb-1"
+              style={{ color: 'var(--stitch-primary-fixed)', borderColor: 'var(--stitch-primary-fixed)' }}
+            >
+              View Global Feed
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-4 grid-rows-2 gap-4 h-[400px] md:h-[700px]">
+            {/* Main (spans 2 cols, 2 rows) */}
+            <div className="col-span-2 row-span-2 relative rounded-3xl overflow-hidden group">
+              <img
+                alt="Main Trend"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                src="https://lh3.googleusercontent.com/aida/AP1WRLtC5Wg5EL_hhfs2tJnkhYDKY61sNZtAARdvcChCpVPt0S_IyYXihnD5viRyonuXTQ660jilp7lt5o7FOP1g7XcSvf2RI_DpUAAZ8TFJI-ZZ3xYtGCY_myP_0FI4qDawTS6jay_THMrxaWY_CxjdwaaWTAqpxa0mT3koi_oXr35npjFdz6rVT5Jybe2KEEXU8xtHCaARuUB13hkD27TzjHIW9lgryxGoTQOYi_yX2j67OSIkb78GKTt5ao0"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              <div className="absolute bottom-8 left-8">
+                <span className="px-3 py-1 rounded-full text-label-sm mb-2 inline-block text-white" style={{ background: 'rgba(0, 106, 97, 0.9)' }}>
+                  Top Trend
+                </span>
+                <h4 className="text-headline-md font-heading text-white mt-2">The Glass-Fabric Revolution</h4>
+              </div>
+            </div>
+
+            {/* Top right */}
+            <div className="col-span-2 row-span-1 relative rounded-3xl overflow-hidden group">
+              <img
+                alt="Trend Item"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                src="https://lh3.googleusercontent.com/aida/AP1WRLv7uzfcxVlHUeQwXf47-4xvmTaGLmpSImtWe_9wRG0WiVeH2N9miB4172NhI1VGehFhY1gqprlXaF81zMM5Dvr18BTNJDnJeozY-W2W7IIinVQWRKEtqGNTjtwsKzgMxQ5b-gIBPfSjPdXIhw3GyUUorp_daKyX7PHXQXsDu_Gp-GYSc7hXpsOSuhfa2KdaoKDFBcdr5BWgeZgvh3l66kHAVmaMsjz9qi-Bobp3J6iq9pIMjRYbf9ysxRY"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+            </div>
+
+            {/* Bottom left */}
+            <div className="col-span-1 row-span-1 relative rounded-3xl overflow-hidden group">
+              <img
+                alt="Trend Fabric"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                src="https://lh3.googleusercontent.com/aida/AP1WRLuEzkAjq2h_9zl2nyl_YqU8jLJsLT2cQo0ENr3naf7d2leNDo8-irrrhPfwkaGuOZmiiiqJpvs7YpM3WgfoLhu-R9EPkPoHJWBqIUCn-3BSuvcxTYeEk0PSecliZeaicjfOPbncmgGfe1V5bABIv3EjC9dz9aZJqh3otgaCVJHnTw1jfbb-aTGC2PnJQrqDetJuH6HaB1HjF3NSHerGoSgQwmuu2GIgTKa_7KewyvKqufOsHOx7qxS2a0c"
+              />
+            </div>
+
+            {/* Bottom right */}
+            <div className="col-span-1 row-span-1 relative rounded-3xl overflow-hidden group">
+              <img
+                alt="Trend Portrait"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                src="https://lh3.googleusercontent.com/aida/AP1WRLt1hl2vMnCApamKQTPa9TakdQemPbTPXT9oRWyjRYibgbePbRuB8p4dng-udpOAK0rF902cREt7G5D-7zNve3L5Y9ZExQ9IcqGCS4RiEWp_A3awNyAAn8jK3MVanmjbz6k0tlHKGNVOtmrrX_aiuhZgxDFeizGGjyk3nUwRyoW96b2xE8Hu8XpTMNjD1hxPxTEFonAjhRJZnBvUdegExl2LTcD5OSaLmOwEfBjdZx7exKzsgEgxbM1qHyE"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Style Quiz Modal */}
       <Modal
         isOpen={quizOpen}
         onClose={() => setQuizOpen(false)}
